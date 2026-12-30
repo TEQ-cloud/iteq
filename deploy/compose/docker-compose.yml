@@ -18,14 +18,14 @@ services:
   redis:
     # RAM-chat tier: persistence disabled on purpose — a restart clears
     # non-persistent chats, exactly as the UI promises.
-    image: redis:7-alpine
+    image: valkey/valkey:8.1-alpine # open-source Redis fork; ships redis-server
     restart: unless-stopped
     # Password-protected: Redis holds sessions and RAM-chat ciphertext, and on
     # a shared Docker host the default bridge network is not a boundary.
     command: redis-server --save '' --appendonly no --maxmemory ${REDIS_MAXMEMORY:-2gb} --maxmemory-policy noeviction --requirepass ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
 
   api:
-    image: ${IMAGE_API:-ghcr.io/teq-cloud/iteq-api:0.3.3-beta}
+    image: ${IMAGE_API:-ghcr.io/teq-cloud/iteq-api:0.3.4-beta}
     restart: unless-stopped
     depends_on: [db, redis]
     environment:
@@ -40,7 +40,7 @@ services:
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@example.com}
-      APP_VERSION: ${IMAGE_TAG:-0.3.3-beta}
+      APP_VERSION: ${IMAGE_TAG:-0.3.4-beta}
       RETENTION_DAYS: ${RETENTION_DAYS:-7}
       BIG_RETENTION_DAYS: ${BIG_RETENTION_DAYS:-3}
       ACCOUNT_RETENTION_DAYS: ${ACCOUNT_RETENTION_DAYS:-180}
@@ -51,7 +51,7 @@ services:
       - iteq-data:/data
 
   web:
-    image: ${IMAGE_WEB:-ghcr.io/teq-cloud/iteq-web:0.3.3-beta}
+    image: ${IMAGE_WEB:-ghcr.io/teq-cloud/iteq-web:0.3.4-beta}
     restart: unless-stopped
     depends_on: [api]
     environment:

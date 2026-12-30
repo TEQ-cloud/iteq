@@ -58,7 +58,7 @@ the in-app 👥 panel.
 Generate a VAPID keypair once and pass it to the chart:
 
 ```bash
-docker run --rm ghcr.io/teq-cloud/iteq-api:0.3.3-beta node src/vapid.js
+docker run --rm ghcr.io/teq-cloud/iteq-api:0.3.4-beta node src/vapid.js
 ```
 
 ```yaml

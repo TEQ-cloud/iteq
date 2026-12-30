@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.4-beta — 2026-12-30
+
+Maintenance release: updated dependencies and base images. Nothing changes in
+how you chat.
+
+- **api:** updated dependencies, with fixes for CVE-2026-90711 (`proxy-addr`),
+  CVE-2026-140009 (`ws`), CVE-2026-111181 (`body-parser`) and CVE-2026-82417,
+  CVE-2026-82562 and CVE-2026-110816 (`qs`).
+- **web:** now on nginx 1.30 (slim), a smaller image with fewer unused
+  libraries.
+- **Redis:** the bundled server is now [Valkey](https://valkey.io) 8.1, the
+  open-source fork of Redis. Same protocol, password and `redis.*` values, so
+  there is nothing to reconfigure.
+- Updated build tooling (`vite`).
+
+**When upgrading:** the Redis pod is replaced, so non-persistent (RAM) chats are
+cleared and everyone logs in again once. Persistent chats and accounts stay.
+
 ## 0.3.3-beta — 2026-07-21
 
 Fixes an api crash loop (`WRONGPASS`) introduced by the Redis password added in

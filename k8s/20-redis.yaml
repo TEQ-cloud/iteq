@@ -26,12 +26,12 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 999 # redis
+        runAsUser: 999 # valkey
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: redis
-          image: redis:7-alpine
+          image: valkey/valkey:8.1-alpine # open-source Redis fork; ships redis-server
           # sh -c because redis-server does not expand env vars in its own
           # arguments, and the password must not sit in the pod spec.
           command:

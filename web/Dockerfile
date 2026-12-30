@@ -5,10 +5,12 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# nginx 1.29 tracks a newer Alpine than 1.27 did; `apk upgrade` on top picks up
-# patched openssl/expat/libxml2/libpng/musl/zlib/curl that the scanners flag.
-# Rebuilding this image regularly is what actually keeps the CVE count at zero.
-FROM nginx:1.29-alpine
+# nginx 1.30 is the current stable branch (1.29 is end-of-life and its image no
+# longer gets rebuilt). The slim variant leaves out curl, libxml2, libxslt, tiff
+# and friends: iTEQ only serves files and proxies, so they were never used and
+# only showed up as scanner findings. `apk upgrade` patches what remains, but
+# only at build time — a published image still ages until the next release.
+FROM nginx:1.30-alpine-slim
 RUN apk upgrade --no-cache
 # Shipped as a template: the entrypoint substitutes ${API_UPSTREAM} at startup.
 COPY nginx.conf /etc/nginx/templates/default.conf.template
